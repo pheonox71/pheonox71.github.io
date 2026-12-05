@@ -1,6 +1,6 @@
 # Chance Brenchley
 
-Personal site for Chance Brenchley, a software engineer. One static page for recruiters hiring in Salt Lake City, remote, and Tokyo. GitHub Pages serves it at [pheonox71.github.io](https://pheonox71.github.io) from the `main` branch of this repository.
+Personal site for Chance Brenchley, a software engineer. One static page for recruiters hiring in Salt Lake City, remote, and Tokyo. GitHub Pages serves it at [chancebrenchley.dev](https://chancebrenchley.dev) from the `main` branch of this repository.
 
 ## Edit the site
 
