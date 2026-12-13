@@ -26,6 +26,8 @@ Where things live in `index.html`:
 
 Replace `resume/Chance_Brenchley_Resume.pdf` with the new one-page PDF. Keep that path and that filename. The hero and the footer both link to `resume/Chance_Brenchley_Resume.pdf`, so swapping the file is the whole update. Do not rename it, and do not edit `index.html` unless the email address changes. The email buttons use `mailto:chancehardman71@gmail.com`.
 
+Case studies live at `projects/asyncacademy/`, `projects/basketball-maze/`, and `projects/rspg/`. Each project card links to its page.
+
 ## Project links
 
 - **AsyncAcademy** links to the public repo [pheonox71/AsyncAcademy](https://github.com/pheonox71/AsyncAcademy). There is no demo link. The repo notes that the old hosted demo is not up.

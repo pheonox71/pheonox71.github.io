@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Basketball Maze Game · Chance Brenchley</title>
+  <meta name="description" content="Case study: a WebGL maze you roll a basketball through, built with Three.js for CS 4280 at Weber State. Partner project with Nicholas Stephenson.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://chancebrenchley.dev/projects/basketball-maze/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="column">
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../#projects">Projects</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="column case">
+      <p class="role"><a href="../../#projects">Projects</a></p>
+      <h1>Basketball Maze Game</h1>
+      <p class="role">Partner project · CS 4280 · Weber State University · Spring 2024</p>
+      <ul class="actions">
+        <li><a href="https://pheonox71.github.io/CS4280-FinalProject/" rel="noopener noreferrer" target="_blank">Demo<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="https://github.com/pheonox71/CS4280-FinalProject" rel="noopener noreferrer" target="_blank">Code<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      </ul>
+
+      <figure class="study-figure">
+        <img src="town.jpg" width="800" height="581" alt="A basketball on a stone plaza in a 3D town, with striped buildings, green trees, and blue water around the edge.">
+        <figcaption>The live demo. The camera sits above the ball. The town is the maze.</figcaption>
+      </figure>
+
+      <h2>The problem</h2>
+      <p>The assignment was a WebGL scene you can move through. We made a maze: roll a basketball through a 3D town and reach the tower in the northwest corner without running into the walls. It uses Three.js (r120) on a <code>WebGLRenderer</code>, not hand-written shaders.</p>
+      <p>I built this with <a href="https://github.com/NickILStep">Nicholas Stephenson</a> for CS 4280 at Weber State, Spring 2024. The page still credits me as Chance Hardman. That was my name then. My GitHub account now is <a href="https://github.com/pheonox71">pheonox71</a>. The commits from the course are under <a href="https://github.com/chancehardmanweber">chancehardmanweber</a>.</p>
+
+      <h2>My role</h2>
+      <p>I designed the town in <a href="https://www.townscapergame.com/">Townscaper</a> and exported the OBJ/MTL model the game loads. Nick committed those model files, got the maze into the scene, added the ball mesh, the first playable WASD movement, camera follow, and the win condition.</p>
+      <p>After that I switched input to a key map so you can hold WASD and move continuously, shrank the ball so it fit the streets, and added a short raycaster along the move so a hit on the maze mesh blocks you. I also replaced the solid blue floor with a water texture and a <code>THREE.Water</code> plane, put a basketball texture on the sphere, and rotated the ball on world axes so it looks like it rolls.</p>
+      <ul>
+        <li><a href="https://github.com/NickILStep/CS4280-FinalProject/commit/6c98527671bad790d42f7e445acd8873ea43e5a4">Got it running and improved movement</a></li>
+        <li><a href="https://github.com/NickILStep/CS4280-FinalProject/commit/ba97c50ab821fd03256fa289a353814306bbea92">It works now</a></li>
+        <li><a href="https://github.com/NickILStep/CS4280-FinalProject/commit/6b67c4787ebdbd18a311e4e4b7237510d141071f">We now have water</a></li>
+        <li><a href="https://github.com/NickILStep/CS4280-FinalProject/commit/9d3d0e5266161cf59cc91296fd4346ffa6f7510a">Ball is now a basketball</a></li>
+        <li><a href="https://github.com/NickILStep/CS4280-FinalProject/commit/fc8fb7503146f36fea85ecbebf3036069cc3f678">Added ball rotation</a></li>
+      </ul>
+
+      <h2>How movement works</h2>
+      <p>There is no physics engine and no maze generator. The town is the Townscaper model. WASD moves the ball at a constant speed on the XZ plane. Before the ball moves, a <code>THREE.Raycaster</code> fires a short distance along that direction. A hit means that move does not happen. The camera sits a fixed height above the ball and looks at it every frame.</p>
+      <p>You win when the ball crosses <code>x &lt; -14.75</code> and <code>z &lt; -8</code>. The page shows a "You Win!" alert and stops movement.</p>
+
+      <figure class="study-figure">
+        <img src="roll.gif" width="480" height="348" alt="The camera follows the basketball as it rolls across the town plaza.">
+        <figcaption>Holding W in the live demo. The view moves with the ball.</figcaption>
+      </figure>
+
+      <h2>The ball walked through buildings</h2>
+      <p>In November 2026 the ball on my portfolio copy went through building walls. I fixed it with help from an AI coding assistant. The change is <a href="https://github.com/pheonox71/CS4280-FinalProject/pull/2">pull request 2</a>, merged 15 November 2026. An earlier cleanup is <a href="https://github.com/pheonox71/CS4280-FinalProject/pull/1">pull request 1</a>, also made with that help.</p>
+      <p><code>checkCollision</code> fires a ray 0.15 ahead of the ball, then a reverse ray. It only blocked the move when both rays hit. House, fence, and window faces are single-sided (<code>material.side</code> is front). From outside, the forward ray hits the house and the reverse ray hits nothing, so the move was allowed. Trees are a thick mesh with faces in every direction, so both rays hit and the ball stopped there.</p>
+      <p>Nick's published demo still stops on walls, but for a different reason. His reverse ray reads an undeclared <code>maxDistance</code>, the page throws <code>ReferenceError</code> every frame, and that throw cancels the move. Pull request 1 renamed that to <code>CheckDistance</code>, so the reverse test started running instead of throwing. That is what opened the walls on this copy. Pull request 2 blocks on the forward hit only, and it does not throw.</p>
+      <p>The pull request records a headless Chrome check. Holding A into the west house face, the ball stayed about 0.15 short of the wall. Before the fix it kept going through. The east face held as well, and the ball still rolled on open ground from the spawn point.</p>
+
+      <h2>Result</h2>
+      <p>The <a href="https://pheonox71.github.io/CS4280-FinalProject/">live demo</a> is the production webpack build in <code>dist/</code>, served from the repo root. Roll the ball to the northwest tower. Walls stop you. The same pull request that fixed the walls also renamed the town model so GitHub Pages can gzip it.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="column">
+      <p>Chance Brenchley</p>
+      <address>
+        <ul class="actions">
+          <li><a href="https://github.com/pheonox71" rel="me noopener noreferrer" target="_blank">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.linkedin.com/in/chance-brenchley" rel="me noopener noreferrer" target="_blank">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="mailto:chancehardman71@gmail.com">Email</a></li>
+          <li><a class="primary" href="../../resume/Chance_Brenchley_Resume.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </address>
+    </div>
+  </footer>
+</body>
+</html>
