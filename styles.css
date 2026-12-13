@@ -303,6 +303,10 @@ section + section {
   color: var(--accent);
 }
 
+#roles .tags {
+  margin-bottom: 0.85rem;
+}
+
 .case h2 {
   margin-top: 1.6rem;
 }

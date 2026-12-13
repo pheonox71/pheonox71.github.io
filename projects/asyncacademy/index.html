@@ -62,6 +62,12 @@
       <p>I prototyped section signup pages, then deleted that Section model. Course was the thing instructors actually created, so the course pages above are what stayed.</p>
 
       <h2>Testing</h2>
+      <p>
+        <a href="https://github.com/pheonox71/AsyncAcademy/actions/workflows/ci.yml">
+          <img src="https://github.com/pheonox71/AsyncAcademy/actions/workflows/ci.yml/badge.svg" alt="AsyncAcademy CI status">
+        </a>
+      </p>
+      <p>GitHub Actions builds the app and runs the 16 MSTest unit tests on every push to main and every pull request into main. The Selenium UI tests run locally.</p>
       <p>Unit tests are MSTest, with Moq and EF Core's in-memory provider. They do not need SQL Server. The suite covers signup, course creation, enrollment, assignments, submissions, grades, and tuition updates. Each test gets a new in-memory database name in <code>[TestInitialize]</code> so they do not collide.</p>
       <p>UI tests are Python and Selenium, against Microsoft Edge, in <code>SeleniumUItests/</code>. They log in as the seeded demo accounts and exercise login, signup, profile updates, course registration, the to-do list, and assignment creation. They need the web app running. They still hardcode local and old Azure URLs.</p>
 
