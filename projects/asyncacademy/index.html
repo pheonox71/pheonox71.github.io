@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AsyncAcademy · Chance Brenchley</title>
+  <meta name="description" content="Case study: Chance Brenchley's work on AsyncAcademy, a course app built with a team of six in ASP.NET Razor Pages, Entity Framework Core, and SQL Server.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://chancebrenchley.dev/projects/asyncacademy/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="column">
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../#projects">Projects</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="column case">
+      <p class="role"><a href="../../#projects">Projects</a></p>
+      <h1>AsyncAcademy</h1>
+      <p class="role">Course app for students and instructors · team of six</p>
+      <ul class="actions">
+        <li><a href="https://github.com/pheonox71/AsyncAcademy" rel="noopener noreferrer" target="_blank">Code<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      </ul>
+
+      <h2>The problem</h2>
+      <p>Instructors needed one place to handle scheduling, dashboards, and grading. Students needed to find a course, enroll, turn work in, and see grades. The six of us built that as a group project at Weber State.</p>
+      <p>The app is ASP.NET Core Razor Pages on .NET 8, with Entity Framework Core and SQL Server. Students and instructors sign up. Role changes what you can see. Instructors create courses and assignments. Students enroll, submit work, and can pay tuition through Stripe Checkout. There is no live demo. The README notes that a historical Azure URL did not respond when it was checked in November 2026.</p>
+
+      <h2>My role</h2>
+      <p>I committed as <a href="https://github.com/chancehardmanweber">chancehardmanweber</a>: 40 commits, September through December 2024. Teammates built payments, grading, the calendar, profiles, Azure hosting, and much of the later test suite. We worked in an Agile/Scrum-style process and met every week.</p>
+      <p>The other five were <a href="https://github.com/chr-lucas">chr-lucas</a> (the original repo owner), <a href="https://github.com/bell-kevin">bell-kevin</a>, <a href="https://github.com/Alexmar97">Alexmar97</a>, <a href="https://github.com/sebastian-sato">sebastian-sato</a>, and <a href="https://github.com/hannawhitney">hannawhitney</a>.</p>
+
+      <h2>What I built</h2>
+      <p>I added the <code>Course</code> model and the Razor course pages, then split the catalog into instructor and student views. Those pages use the signed-in user from the session. Creating a course writes the instructor id automatically. An instructor only sees courses they teach. Students cannot delete a course. Students enroll from their own page.</p>
+      <ul>
+        <li><a href="https://github.com/chr-lucas/AsyncAcademy/commit/0d548b0b685a67ae331b5e234dccc8a906d9648e">Created the course model</a></li>
+        <li><a href="https://github.com/chr-lucas/AsyncAcademy/commit/2e7968c81854ed6d4a7a044c4b8cdaebd04abf4a">Added the course page templates</a></li>
+        <li><a href="https://github.com/chr-lucas/AsyncAcademy/commit/cef70d08bae75ca1ec857beb365fddb313136ef9">Linked the course views</a></li>
+        <li><a href="https://github.com/chr-lucas/AsyncAcademy/commit/db91056545a584b18ef9439638e1ad21f9330d29">Set the instructor id on create</a></li>
+        <li><a href="https://github.com/chr-lucas/AsyncAcademy/commit/c4348197f74f6d40c8d001f6582bbc00dd8b71ee">Students can enroll</a></li>
+      </ul>
+      <p>On assignments, I stopped asking the instructor to type <code>CourseId</code>. The page takes it from the session. I also removed some redundant submission code. <a href="https://github.com/chr-lucas/AsyncAcademy/commit/8e6399d887e2a8d84547752a231b1c328c0abff2">courseId autoadded</a></p>
+      <p>I stood up the early unit tests and moved them onto EF Core's in-memory provider. I added tests for text, file, and URL assignment creation, plus signup and course creation, and split one catch-all test file into focused classes. A shared in-memory database name was colliding across the test project, so each test now gets its own name. I also added a Selenium test that walks through instructor assignment creation.</p>
+      <ul>
+        <li><a href="https://github.com/chr-lucas/AsyncAcademy/commit/ec9ec2d927f754da40946d008d687ce3686e20b9">In-memory database working</a></li>
+        <li><a href="https://github.com/chr-lucas/AsyncAcademy/commit/76131a2de8c85dfe58968ad7333b3ecc204c2c10">UnitTestAssignments.cs</a></li>
+        <li><a href="https://github.com/chr-lucas/AsyncAcademy/commit/f5730ca2477d63c46c55d35f918c952d30993af6">Signup tests and the test split</a></li>
+        <li><a href="https://github.com/chr-lucas/AsyncAcademy/commit/66f02b6230242245120ac522b70317535f071e2d">Fixed the shared database name</a></li>
+        <li><a href="https://github.com/chr-lucas/AsyncAcademy/commit/0cc7e3f4a3152c37f550cb22d1000ef0fa6a1c06">Selenium test for assignment creation</a></li>
+      </ul>
+
+      <h2>A decision I reversed</h2>
+      <p>I prototyped section signup pages, then deleted that Section model. Course was the thing instructors actually created, so the course pages above are what stayed.</p>
+
+      <h2>Testing</h2>
+      <p>Unit tests are MSTest, with Moq and EF Core's in-memory provider. They do not need SQL Server. The suite covers signup, course creation, enrollment, assignments, submissions, grades, and tuition updates. Each test gets a new in-memory database name in <code>[TestInitialize]</code> so they do not collide.</p>
+      <p>UI tests are Python and Selenium, against Microsoft Edge, in <code>SeleniumUItests/</code>. They log in as the seeded demo accounts and exercise login, signup, profile updates, course registration, the to-do list, and assignment creation. They need the web app running. They still hardcode local and old Azure URLs.</p>
+
+      <h2>What the app does for someone using it</h2>
+      <p>An instructor can create a course, limit the list to courses they teach, post an assignment, and review submissions. A student can enroll, turn work in, and see grades. Tuition payment is a Stripe Checkout session, stored in the database. I did not build the payment flow. Teammates did.</p>
+
+      <h2>A bug I fixed later</h2>
+      <p>In November 2026 I went back to my portfolio copy, with help from an AI coding assistant. The change is <a href="https://github.com/pheonox71/AsyncAcademy/pull/1">pull request 1</a>.</p>
+      <p>Signing up as a student created the zero-balance payment row before the user row was saved. <code>UserId</code> was still 0, then the user got a real id, and the payment did not point at that student. Professors still get no payment row. Students still start at <code>AmountPaid</code> 0. The fix saves the user first and creates the payment with that id.</p>
+      <p>Two instructor tests were set up wrong, not the pages.</p>
+      <ul>
+        <li><code>GradesOnGraphAreCorrect</code> signed in as user 1 and expected a count of every seeded submission. User 1 was the first student in the seed, not an instructor. The chart counts every submission only when the signed-in account has <code>IsProfessor</code> set. The test now seeds an instructor first and signs in as that user.</li>
+        <li><code>InstructorCanGradeTextEntryTest</code> put user 1 in the session and never inserted that user. The grade page looks the account up and reads <code>IsProfessor</code> before it saves, so the lookup was null and the page threw. The test now seeds an instructor and signs in as that user. The save still writes <code>PointsGraded</code>.</li>
+      </ul>
+      <p>On that pull request, <code>dotnet test</code> with the .NET 8 SDK reported 16 passed, 0 failed, and 0 skipped. <code>GradesOnGraphAreCorrect</code> also passed 25 extra runs, because its seeded grades are random.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="column">
+      <p>Chance Brenchley</p>
+      <address>
+        <ul class="actions">
+          <li><a href="https://github.com/pheonox71" rel="me noopener noreferrer" target="_blank">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.linkedin.com/in/chance-brenchley" rel="me noopener noreferrer" target="_blank">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href="mailto:chancehardman71@gmail.com">Email</a></li>
+          <li><a class="primary" href="../../resume/Chance_Brenchley_Resume.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </address>
+    </div>
+  </footer>
+</body>
+</html>
